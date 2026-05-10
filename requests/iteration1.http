@@ -1,0 +1,120 @@
+### Get auth token
+### Authorization: Basic YWRtaW46YWRtaW4=
+POST http://localhost:4111/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### Positive test: Admin can create new user with correct data
+###  Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "{{$random.uuid}}",
+  "password": "{{$random.uuid}}",
+  "role": "USER"
+}
+
+### Negative test: Admin can not create new user with blank username
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "",
+  "password": "{{$random.uuid}}",
+  "role": "USER"
+}
+
+### Negative test: Admin can not create new user with 2 characters
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "ab",
+  "password": "{{$random.uuid}}",
+  "role": "USER"
+}
+
+
+### Negative test: Admin can not create new user with username contains $%,.;()!
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": ".;,:,,.darya",
+  "password": "{{$random.uuid}}",
+  "role": "USER"
+}
+
+### Negative test: Admin can not create new user with blank password
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "{{$random.uuid}}",
+  "password": "",
+  "role": "USER"
+}
+
+### Positive test: Admin can not create new user with 16 characters
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "abfhdjfksjdhfjdk",
+  "password": "{{$random.uuid}}",
+  "role": "USER"
+}
+
+### Negative test: Admin can not create new user with password less than 8 characters
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "{{$random.uuid}}",
+  "password": "1234567",
+  "role": "USER"
+}
+
+### Negative test: Create user that already exist by admin
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "derzhaeva",
+  "password": "$2a$10$n59K1.flyvO29xvPCPw9PO52Vncmv043lRUuLKx5nIFGWeCs.cvrW",
+  "role": "USER"
+}
+
+### Positive test: Authorized user can create account
+POST http://localhost:4111/api/v1/accounts
+Content-Type: application/json
+Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
+
+### Positive test: check account was created
+GET http://localhost:4111/api/v1/customer/accounts
+Content-Type: application/json
+Authorization: Basic ZGVyemhhZXZhOnZlcnlzVFJvbmdQYXNzd29yZDMzJA
+
+### Negative test: Admin can create new user with role not from list: ADMIN, USER
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "{{$random.uuid}}",
+  "password": "{{$random.uuid}}",
+  "role": "EDITOR"
+}
