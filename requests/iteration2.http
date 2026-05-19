@@ -18,6 +18,16 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
   "balance": 200.0
 }
 
+### Positive test: User can deposit minimum allowed amount
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
+
+{
+  "id": 1,
+  "balance": 0.01
+}
+
 ### Positive test: User can deposit maximum allowed amount
 POST http://localhost:4111/api/v1/accounts/deposit
 Content-Type: application/json
@@ -28,14 +38,14 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
   "balance": 5000.0
 }
 
-### Positive test: User can deposit amount less than maximum allowed amount
+### Positive test: User can deposit amount below maximum allowed amount
 POST http://localhost:4111/api/v1/accounts/deposit
 Content-Type: application/json
 Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
 
 {
   "id": 1,
-  "balance": 4999.0
+  "balance": 4999.99
 }
 
 ### Negative test: User cannot deposit amount greater than maximum allowed amount
@@ -45,7 +55,7 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
 
 {
   "id": 1,
-  "balance": 5001.0
+  "balance": 5000.01
 }
 
 ### Negative test: User cannot deposit negative amount
@@ -100,6 +110,17 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
   "amount": 0.0
 }
 
+### Positive test: User can transfer minimum allowed amount
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
+
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 0.01
+}
+
 ### Negative test: User cannot transfer amount greater than maximum allowed amount
 POST http://localhost:4111/api/v1/accounts/transfer
 Content-Type: application/json
@@ -108,10 +129,10 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
 {
   "senderAccountId": 1,
   "receiverAccountId": 2,
-  "amount": 10001.0
+  "amount": 10000.01
 }
 
-### Positive test: User can transfer amount less than maximum allowed amount
+### Positive test: User can transfer amount below maximum allowed amount
 POST http://localhost:4111/api/v1/accounts/transfer
 Content-Type: application/json
 Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
@@ -119,7 +140,7 @@ Authorization: Basic ZGFyeWFEOnZlcnlzVFJvbmdQYXNzd29yZDMzJA==
 {
   "senderAccountId": 1,
   "receiverAccountId": 2,
-  "amount": 9999.0
+  "amount": 9999.99
 }
 
 ### Positive test: User can transfer maximum allowed amount
